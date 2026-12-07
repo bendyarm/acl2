@@ -32,6 +32,17 @@ vpmulhw_256_rr      64	    32
 vpmulhw_256_rm      96	    32
 vpmulhw_vex_same    64	    64
 vpmulhw_256_hi      64	    32
+pmullw_sse_rr       48	    32
+pmullw_sse_rm       48	    32
+pmullw_sse_same     32	    32
+pmullw_sse_hi       48	    32
+vpmullw_128_rr      64	    32
+vpmullw_128_rm      80	    32
+vpmullw_128_hi      64	    32
+vpmullw_256_rr      64	    32
+vpmullw_256_rm      96	    32
+vpmullw_vex_same    64	    64
+vpmullw_256_hi      64	    32
 
 # blsr32	  10		    6
 # blsr64	  18		    10

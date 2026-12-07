@@ -1,0 +1,7 @@
+# Inputs for the snippet pmullw_sse_same: every ordered pair of
+# 8000, 7fff, ffff, 1 and 0, then 7 other pairs, 8 lanes a block,
+# then 32 random blocks.  Each line is one block:
+# the register's YMM contents.
+; 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+8000, 7fff, ffff, 1, 0, 8001, c000, 4000, dead, beef, bad, f00d, cafe, babe, face, feed
+*32: R, R, R, R, R, R, R, R, R, R, R, R, R, R, R, R

@@ -1,0 +1,8 @@
+# Inputs for the snippet vpmullw_vex_same: every ordered pair of
+# 8000, 7fff, ffff, 1 and 0, then 7 other pairs, 16 lanes a block,
+# then 32 random blocks.  Each line is one block:
+# the two sources.
+; 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+8000, 8000, 8000, 8000, 8000, 7fff, 7fff, 7fff, 7fff, 7fff, ffff, ffff, ffff, ffff, ffff, 1, 8000, 7fff, ffff, 1, 0, 8000, 7fff, ffff, 1, 0, 8000, 7fff, ffff, 1, 0, 8000
+1, 1, 1, 1, 0, 0, 0, 0, 0, 8001, c000, 4000, 1234, 8000, 7fff, fffe, 7fff, ffff, 1, 0, 8000, 7fff, ffff, 1, 0, 8000, 4000, 4000, fedc, 2, 8000, 7fff
+*32: R, R, R, R, R, R, R, R, R, R, R, R, R, R, R, R, R, R, R, R, R, R, R, R, R, R, R, R, R, R, R, R
