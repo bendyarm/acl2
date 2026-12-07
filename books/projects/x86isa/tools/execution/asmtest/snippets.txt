@@ -21,6 +21,17 @@ cmpxchg16b  50		    50
 popcnt16    6               4
 popcnt32    10		    6
 popcnt64    18		    10
+pmulhw_sse_rr       48	    32
+pmulhw_sse_rm       48	    32
+pmulhw_sse_same     32	    32
+pmulhw_sse_hi       48	    32
+vpmulhw_128_rr      64	    32
+vpmulhw_128_rm      80	    32
+vpmulhw_128_hi      64	    32
+vpmulhw_256_rr      64	    32
+vpmulhw_256_rm      96	    32
+vpmulhw_vex_same    64	    64
+vpmulhw_256_hi      64	    32
 
 # blsr32	  10		    6
 # blsr64	  18		    10
