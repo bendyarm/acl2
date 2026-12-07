@@ -45,6 +45,7 @@
 (include-book "instructions/logical")
 (include-book "instructions/padd")
 (include-book "instructions/psub")
+(include-book "instructions/pmul")
 (include-book "instructions/pcmp")
 (include-book "instructions/rotate-and-shift")
 (include-book "instructions/multiply")

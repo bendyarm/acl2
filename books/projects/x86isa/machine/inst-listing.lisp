@@ -11885,7 +11885,8 @@
           (ARG :OP1 '(V X)
                :OP2 '(H X)
                :OP3 '(W X))
-          NIL '((:EX (CHK-EXC :TYPE-4 (:AVX)))))
+          '(X86-VPMULHW-VEX)
+          '((:EX (CHK-EXC :TYPE-4 (:AVX)))))
     (INST "VPMULHW"
           (OP :OP #xFE5
               :VEX '(:0F :NDS :256 :66 :WIG)
@@ -11893,7 +11894,8 @@
           (ARG :OP1 '(V X)
                :OP2 '(H X)
                :OP3 '(W X))
-          NIL '((:EX (CHK-EXC :TYPE-4 (:AVX2)))))
+          '(X86-VPMULHW-VEX)
+          '((:EX (CHK-EXC :TYPE-4 (:AVX2)))))
     (INST "VPMULHW"
           (OP :OP #xFE5
               :EVEX '(:0F :NDS :128 :66 :WIG)
