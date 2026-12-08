@@ -373,8 +373,7 @@
        ;; Calculate the result.
        (result (simd-mul-low-spec (* 8 operand-size) 16 src1 src2))
 
-       ;; Store the result into the destination register,
-       ;; leaving the register's bits above the low 128 unchanged.
+       ;; Store the result into the destination register.
        (x86 (!xmmi-size operand-size src1/dst-index result x86))
 
        ;; Update the instruction pointer.
@@ -384,7 +383,7 @@
 
   :guard-hints (("Goal" :in-theory (disable unsigned-byte-p))))
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (def-inst x86-pmulhw-sse
 
@@ -456,8 +455,7 @@
        ;; Calculate the result.
        (result (simd-mul-signed-high-spec (* 8 operand-size) 16 src1 src2))
 
-       ;; Store the result into the destination register,
-       ;; leaving the register's bits above the low 128 unchanged.
+       ;; Store the result into the destination register.
        (x86 (!xmmi-size operand-size src1/dst-index result x86))
 
        ;; Update the instruction pointer.
@@ -559,8 +557,7 @@
        ;; Calculate the result.
        (result (simd-mul-low-spec (* 8 operand-size) 16 src1 src2))
 
-       ;; Store the result into the destination register,
-       ;; zeroing the register's bits above the operand size.
+       ;; Store the result into the destination register.
        (x86 (!zmmi-size operand-size
                         dst-index
                         result
@@ -580,7 +577,8 @@
   ((defrulel verify-guards-lemma
      (implies (unsigned-byte-p 4 x)
               (unsigned-byte-p 5 x)))))
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (def-inst x86-vpmulhw-vex
 
@@ -672,8 +670,7 @@
        ;; Calculate the result.
        (result (simd-mul-signed-high-spec (* 8 operand-size) 16 src1 src2))
 
-       ;; Store the result into the destination register,
-       ;; zeroing the register's bits above the operand size.
+       ;; Store the result into the destination register.
        (x86 (!zmmi-size operand-size
                         dst-index
                         result
