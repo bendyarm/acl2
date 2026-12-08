@@ -338,7 +338,7 @@
 
        ;; The second source operand (Operand 2 in the Intel manual)
        ;; is the XMM register, or memory operand, specified in Mod and R/M.
-       (inst-ac? t) ; Intel Manual Volume 2 Table 2-21 (Dec 2023)
+       (inst-ac? t) ; Intel Manual Volume 2 Table 2-21 (Sep 2026)
        ((mv flg
             (the (unsigned-byte 128) src2)
             (the (integer 0 4) increment-rip-by)
@@ -420,7 +420,7 @@
 
        ;; The second source operand (Operand 2 in the Intel manual)
        ;; is the XMM register, or memory operand, specified in Mod and R/M.
-       (inst-ac? t) ; Intel Manual Volume 2 Table 2-21 (Dec 2023)
+       (inst-ac? t) ; Intel Manual Volume 2 Table 2-21 (Sep 2026)
        ((mv flg
             (the (unsigned-byte 128) src2)
             (the (integer 0 4) increment-rip-by)
@@ -499,7 +499,7 @@
 
        ;; The operand size is determined by VEX.L,
        ;; based on the VEX.128 and VEX.256 notation
-       ;; (see Intel Manual Volume 2 Section 3.1.1.2 (Dec 2023)).
+       ;; (see Intel Manual Volume 2 Section 3.1.1.2 (Sep 2026)).
        ((the (integer 16 32) operand-size)
         (if (equal (vex->l vex-prefixes) 1)
             32
@@ -515,7 +515,7 @@
        ;; is the XMM or YMM register, or memory operand,
        ;; specified in the ModR/M byte.
        ;; There is no alignment checking
-       ;; (see Intel Manual Volume 2 Table 2-21 (Dec 2023)).
+       ;; (see Intel Manual Volume 2 Table 2-21 (Sep 2026)).
        (inst-ac? nil) ; Exceptions Type 4
        ((mv flg
             src2
@@ -612,7 +612,7 @@
 
        ;; The operand size is determined by VEX.L,
        ;; based on the VEX.128 and VEX.256 notation
-       ;; (see Intel Manual Volume 2 Section 3.1.1.2 (Dec 2023)).
+       ;; (see Intel Manual Volume 2 Section 3.1.1.2 (Sep 2026)).
        ((the (integer 16 32) operand-size)
         (if (equal (vex->l vex-prefixes) 1)
             32
@@ -628,7 +628,7 @@
        ;; is the XMM or YMM register, or memory operand,
        ;; specified in the ModR/M byte.
        ;; There is no alignment checking
-       ;; (see Intel Manual Volume 2 Table 2-21 (Dec 2023)).
+       ;; (see Intel Manual Volume 2 Table 2-21 (Sep 2026)).
        (inst-ac? nil) ; Exceptions Type 4
        ((mv flg
             src2
