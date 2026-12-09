@@ -288,6 +288,8 @@
         (add-to-*ip proc-mode temp-rip 1 x86))
        ((when flg3)
         (!!ms-fresh :increment-error flg3))
+       (evex-prefixes
+        (!evex-prefixes->byte3 evex-byte3 evex-prefixes))
 
        ;; Opcode:
        ((mv flg4 (the (unsigned-byte 8) opcode) x86)
