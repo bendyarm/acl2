@@ -212,9 +212,14 @@ opcode maps."
   (case prefix-case
     (:UNUSED-VVVV     `((and (equal (evex->vvvv evex-prefixes) #b1111)
                              (equal (evex->v-prime evex-prefixes) #b1))))
-    ((:NDS :NDD :DDS) `((not
-                         (and (equal (evex->vvvv evex-prefixes) #b1111)
-                              (equal (evex->v-prime evex-prefixes) #b1)))))
+    ;; The following line has been commented out, like the corresponding one
+    ;; in VEX-KEYWORD-CASE-GEN: it made these instructions fail (with #UD)
+    ;; when EVEX.vvvv and EVEX.V' encode register 0 (EVEX.vvvv = 1111b with
+    ;; EVEX.V' = 1), which is a valid encoding for them (see Intel manual, Sep
+    ;; 2026, Volume 2, Table 2-41).
+    ;; ((:NDS :NDD :DDS) `((not
+    ;;                      (and (equal (evex->vvvv evex-prefixes) #b1111)
+    ;;                           (equal (evex->v-prime evex-prefixes) #b1)))))
     ((:128 :LZ :L0)   `((equal (evex->vl/rc evex-prefixes) 0)))
     ((:256 :L1)       `((equal (evex->vl/rc evex-prefixes) 1)))
     (:512             `((equal (evex->vl/rc evex-prefixes) 2)))

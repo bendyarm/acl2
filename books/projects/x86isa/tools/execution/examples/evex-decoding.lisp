@@ -57,7 +57,12 @@
          encoding reach entries that exist only at those lengths, and an
          entry that does not use @('EVEX.vvvv') matches.  An encoding with
          <tt>EVEX.V'</tt> = 0 where @('EVEX.vvvv') is not used (Table 2-41),
-         or with <tt>EVEX.L'L</tt> = 11b (Table 2-38), raises #UD.</p>")
+         or with <tt>EVEX.L'L</tt> = 11b (Table 2-38), raises #UD.</p>
+
+         <p>An instruction whose @('EVEX.vvvv') operand is register 0
+         (@('EVEX.vvvv') = 1111b with <tt>EVEX.V'</tt> = 1) reaches its
+         entry, and an entry that does not use @('EVEX.vvvv') rejects any
+         other value of it (Table 2-41).</p>")
 
 (local (xdoc::set-default-parents evex-decoding))
 
@@ -179,4 +184,18 @@
 (acl2::assert!-stobj
  (evex-decoding-check
   (evex-decoding-code #x62 #xF1 #x6D #x68 #xE5 #xCB) t x86)
+ x86)
+
+;; VPMULHW xmm1, xmm0, xmm2: EVEX.vvvv = 1111b with EVEX.V' = 1 names xmm0,
+;; which is a valid operand (Intel Manual Volume 2 Table 2-41 (Sep 2026)).
+(acl2::assert!-stobj
+ (evex-decoding-check
+  (evex-decoding-code #x62 #xF1 #x7D #x08 #xE5 #xCA) nil x86)
+ x86)
+
+;; VMOVDQU16 xmm0, [rdi] with EVEX.vvvv = 1110b: #UD, because the entry does
+;; not use EVEX.vvvv, which must then be 1111b (Table 2-41).
+(acl2::assert!-stobj
+ (evex-decoding-check
+  (evex-decoding-code #x62 #xF1 #xF7 #x08 #x6F #x07) t x86)
  x86)
