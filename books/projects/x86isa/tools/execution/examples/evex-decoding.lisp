@@ -62,7 +62,11 @@
          <p>An instruction whose @('EVEX.vvvv') operand is register 0
          (@('EVEX.vvvv') = 1111b with <tt>EVEX.V'</tt> = 1) reaches its
          entry, and an entry that does not use @('EVEX.vvvv') rejects any
-         other value of it (Table 2-41).</p>")
+         other value of it (Table 2-41).</p>
+
+         <p>Zeroing-masking without an opmask register (@('EVEX.z') = 1
+         with @('EVEX.aaa') = 000b) raises #UD (Table 2-42), and with an
+         opmask register it reaches the entry.</p>")
 
 (local (xdoc::set-default-parents evex-decoding))
 
@@ -198,4 +202,18 @@
 (acl2::assert!-stobj
  (evex-decoding-check
   (evex-decoding-code #x62 #xF1 #xF7 #x08 #x6F #x07) t x86)
+ x86)
+
+;; VPMULHW xmm1{z}, xmm2, xmm3 with EVEX.aaa = 000b: #UD, because EVEX.z must
+;; be 0 when no opmask register is used (Intel Manual Volume 2 Table 2-42 (Sep
+;; 2026)).
+(acl2::assert!-stobj
+ (evex-decoding-check
+  (evex-decoding-code #x62 #xF1 #x6D #x88 #xE5 #xCB) t x86)
+ x86)
+
+;; VPMULHW xmm1{k1}{z}, xmm2, xmm3: EVEX.z = 1 with EVEX.aaa = 001b.
+(acl2::assert!-stobj
+ (evex-decoding-check
+  (evex-decoding-code #x62 #xF1 #x6D #x89 #xE5 #xCB) nil x86)
  x86)

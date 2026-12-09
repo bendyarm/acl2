@@ -290,6 +290,12 @@
         (!!ms-fresh :increment-error flg3))
        (evex-prefixes
         (!evex-prefixes->byte3 evex-byte3 evex-prefixes))
+       ;; EVEX Byte 3 #UD Check
+       ;; Reference: Intel Vol. 2, Table 2-42 (Sep 2026): EVEX.z must be 0 for
+       ;; instructions with EVEX.aaa = 000b.
+       ((when (and (equal (evex-byte3->z evex-byte3) 1)
+                   (equal (evex-byte3->aaa evex-byte3) 0)))
+        (!!fault-fresh :ud :evex-prefixes evex-prefixes :z-without-opmask))
 
        ;; Opcode:
        ((mv flg4 (the (unsigned-byte 8) opcode) x86)
