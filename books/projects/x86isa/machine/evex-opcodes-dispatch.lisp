@@ -230,14 +230,17 @@
   :long "<p>@('evex-decode-and-execute') dispatches control to EVEX-encoded
   instructions.</p>
 
-  <p><i>Reference: Intel Vol. 2A, Section 2.6: Intel(R) AVX-512
-  Encoding</i></p>"
+  <p><i>Reference: Intel Vol. 2A, Section 2.7: Intel(R) AVX-512
+  Encoding (Sep 2026)</i></p>"
 
   (b* ((ctx 'evex-decode-and-execute)
 
-       ;; Though I can't find it anywhere explicitly in the Intel manuals, it
-       ;; seems reasonable to expect that like the VEX-encoded instructions,
-       ;; the use of mandatory and REX prefixes should cause a #UD here too.
+       ;; Like the VEX-encoded instructions, the EVEX-encoded instructions
+       ;; #UD if mandatory, lock, or REX prefixes precede the EVEX prefix.
+       ;; Reference: Intel Vol. 2 (Sep 2026), Section 2.8, the tables of
+       ;; exception conditions of every exception class (e.g., Table 2-51):
+       ;; #UD "If preceded by a LOCK prefix (F0H)" and "If any REX, F2, F3,
+       ;; or 66 prefixes precede a EVEX prefix".
 
        ((when (not (equal rex-byte 0)))
         (!!fault-fresh :ud :evex-prefixes evex-prefixes :rex rex-byte))
@@ -253,7 +256,8 @@
        ;; EVEX Byte 1:
        (evex-byte1 (evex-prefixes->byte1 evex-prefixes))
        ;; EVEX Byte 1 #UD Checks
-       ;; Reference: Intel Vol. 2, Section 2.6.11.2 (Opcode Independent #UD)
+       ;; Reference: Intel Vol. 2 (Sep 2026), Section 2.7.11.2 (Opcode
+       ;; Independent #UD)
        ((when (not (equal (evex-byte1->res evex-byte1) 0)))
         (!!fault-fresh :ud :evex-prefixes evex-prefixes :byte1-reserved-bits))
        ((mv evex-0F-map? evex-0F38-map? evex-0F3A-map?)
@@ -275,7 +279,8 @@
        (evex-prefixes
         (!evex-prefixes->byte2 evex-byte2 evex-prefixes))
        ;; EVEX Byte 2 #UD Check
-       ;; Reference: Intel Vol. 2, Section 2.6.11.2 (Opcode Independent #UD)
+       ;; Reference: Intel Vol. 2 (Sep 2026), Section 2.7.11.2 (Opcode
+       ;; Independent #UD)
        ((when (not (equal (evex-byte2->res evex-byte2) 1)))
         (!!fault-fresh :ud :evex-prefixes evex-prefixes :byte2-reserved-bit))
 

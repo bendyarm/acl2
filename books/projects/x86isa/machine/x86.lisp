@@ -376,10 +376,12 @@
 
                  ;; Similar to the VEX prefix situation, things are more complicated in
                  ;; the 32-bit mode, where 0x62 aliases to the 32-bit only BOUND
-                 ;; instruction.  The Intel Manuals (May, 2018) don't seem to say
-                 ;; anything explicitly about how one differentiates between the EVEX
-                 ;; prefix and the BOUND instruction in 32-bit mode.  However, a legal
-                 ;; BOUND instruction must always have a memory operand as its second
+                 ;; instruction.  The Intel manual (Sep 2026) says how one
+                 ;; differentiates between the EVEX prefix and the BOUND instruction in
+                 ;; 32-bit mode: 0x62 is BOUND if EVEX.RX, which is bits [7:6] of the
+                 ;; byte following 0x62, is not 11b (see Intel Vol. 2, Tables 2-40 and
+                 ;; 2-41).  This agrees with BOUND's encoding: a legal BOUND
+                 ;; instruction must always have a memory operand as its second
                  ;; operand, which means that ModR/M.mod != 0b11 (see Intel Vol. 2, Table
                  ;; 2-2).  So, if bits [7:6] of the byte following 0x62 are NOT 0b11,
                  ;; then 0x62 refers to a legal BOUND instruction.  Otherwise, it signals
