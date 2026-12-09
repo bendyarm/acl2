@@ -52,5 +52,6 @@
 (include-book "fibonacci32" :ttags :all)
 (include-book "nop-sequence/nop" :ttags :all)
 (include-book "dataCopy/dataCopy" :ttags :all)
+(include-book "evex-decoding" :ttags :all)
 
 ;; ----------------------------------------------------------------------
