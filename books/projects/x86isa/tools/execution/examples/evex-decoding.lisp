@@ -45,8 +45,9 @@
   :short "Checks that EVEX-encoded instructions reach the entries of the
           instruction table that their encodings select."
   :long "<p>Each check places one EVEX-encoded instruction at address
-         @('#x400000'), runs one step of the model in 64-bit mode, and checks
-         whether the dispatch selected an entry of the table or raised #UD.
+         @('#x400000'), runs one step of the model in 64-bit mode (or in
+         32-bit mode, where it says so), and checks whether the dispatch
+         selected an entry of the table or raised #UD.
          No EVEX-encoded instruction has a semantic function yet, so an
          instruction whose entry is selected stops the model with an
          @('ms') message (``Opcode Unimplemented'') and no fault.</p>
@@ -66,7 +67,12 @@
 
          <p>Zeroing-masking without an opmask register (@('EVEX.z') = 1
          with @('EVEX.aaa') = 000b) raises #UD (Table 2-42), and with an
-         opmask register it reaches the entry.</p>")
+         opmask register it reaches the entry.</p>
+
+         <p>Outside 64-bit mode, <tt>EVEX.V'</tt> = 0 raises #UD even where
+         @('EVEX.vvvv') encodes a register (Table 2-41), and
+         <tt>EVEX.V'</tt> = 1 reaches the entry; in 64-bit mode,
+         <tt>EVEX.V'</tt> = 0 there selects one of registers 16 to 31.</p>")
 
 (local (xdoc::set-default-parents evex-decoding))
 
@@ -92,37 +98,11 @@
        (member-eq :ud (car fault))
        t))
 
-(define evex-decoding-check ((mem n64p-byte-alistp)
-                             (expect-ud booleanp)
-                             x86)
-  :short "Run one step of the model on the instruction in @('mem'), and check
-          that the step raises #UD if @('expect-ud') is @('t'), and no fault
-          otherwise."
+(define evex-decoding-step ((expect-ud booleanp) x86)
+  :short "Run one step of the model, and check that the step raises #UD if
+          @('expect-ud') is @('t'), and no fault otherwise."
   :returns (mv (ok booleanp) x86)
-  (b* ((start-address #x400000)
-       ((mv flg x86)
-        (init-x86-state-64
-         ;; Status (MS and fault field)
-         nil
-         start-address
-         ;; Initial values of General-Purpose Registers
-         nil
-         ;; Initial values of Control Registers
-         nil
-         ;; Initial values of Model-Specific Registers
-         nil
-         ;; seg-visibles
-         nil
-         ;; seg-hiddens
-         nil nil nil
-         ;; Initial value of the Rflags Register
-         2
-         ;; Initial memory image
-         mem
-         ;; x86 state
-         x86))
-       ((when flg) (mv nil x86))
-       ;; Enable SSE, so that the exception checks of the EVEX entries pass.
+  (b* (;; Enable SSE, so that the exception checks of the EVEX entries pass.
        (cr0 (loghead 32 (ctri #.*cr0* x86)))
        (cr4 (loghead 22 (ctri #.*cr4* x86)))
        (x86 (!ctri #.*cr0* (loghead 64 (change-cr0bits cr0 :em 0 :mp 1)) x86))
@@ -135,6 +115,76 @@
             (evex-decoding-ud-p fault)
           (null fault))
         x86)))
+
+(define evex-decoding-check ((mem n64p-byte-alistp)
+                             (expect-ud booleanp)
+                             x86)
+  :short "Run one step of the model in 64-bit mode on the instruction in
+          @('mem'), and check that the step raises #UD if @('expect-ud') is
+          @('t'), and no fault otherwise."
+  :returns (mv (ok booleanp) x86)
+  (b* (((mv flg x86)
+        (init-x86-state-64
+         ;; Status (MS and fault field)
+         nil
+         #x400000
+         ;; Initial values of General-Purpose Registers
+         nil
+         ;; Initial values of Control Registers
+         nil
+         ;; Initial values of Model-Specific Registers
+         nil
+         ;; seg-visibles
+         nil
+         ;; seg-hidden base and limit
+         nil nil
+         ;; seg-hidden attr: clear what evex-decoding-check-32 sets
+         ;; (init-x86-state-64 then sets CS.L)
+         (acons #.*cs* 0 nil)
+         ;; Initial value of the Rflags Register
+         2
+         ;; Initial memory image
+         mem
+         ;; x86 state
+         x86))
+       ((when flg) (mv nil x86)))
+    (evex-decoding-step expect-ud x86)))
+
+(define evex-decoding-check-32 ((mem n64p-byte-alistp)
+                                (expect-ud booleanp)
+                                x86)
+  :short "Run one step of the model in 32-bit mode on the instruction in
+          @('mem'), and check that the step raises #UD if @('expect-ud') is
+          @('t'), and no fault otherwise."
+  :returns (mv (ok booleanp) x86)
+  (b* (((mv flg x86)
+        (init-x86-state
+         ;; Status (MS and fault field)
+         nil
+         #x400000
+         ;; Initial values of General-Purpose Registers
+         nil
+         ;; Initial values of Control Registers
+         nil
+         ;; Initial values of Model-Specific Registers
+         nil
+         ;; seg-visibles
+         nil
+         ;; seg-hidden base
+         (acons #.*cs* 0 nil)
+         ;; seg-hidden limit
+         (acons #.*cs* #xffffffff nil)
+         ;; seg-hidden attr: CS.L = 0, so 32-bit mode (see 64-bit-modep), and
+         ;; CS.D = 1, so 32-bit addresses
+         (acons #.*cs* (!code-segment-descriptor-attributesBits->d 1 0) nil)
+         ;; Initial value of the Rflags Register
+         2
+         ;; Initial memory image
+         mem
+         ;; x86 state
+         x86))
+       ((when flg) (mv nil x86)))
+    (evex-decoding-step expect-ud x86)))
 
 ;; ----------------------------------------------------------------------
 
@@ -216,4 +266,25 @@
 (acl2::assert!-stobj
  (evex-decoding-check
   (evex-decoding-code #x62 #xF1 #x6D #x89 #xE5 #xCB) nil x86)
+ x86)
+
+;; VPMULHW xmm1, xmm2, xmm3 in 32-bit mode with EVEX.V' = 0: #UD, because
+;; EVEX.V' must be 1 outside 64-bit mode (Intel Manual Volume 2 Table 2-41
+;; (Sep 2026)).
+(acl2::assert!-stobj
+ (evex-decoding-check-32
+  (evex-decoding-code #x62 #xF1 #x6D #x00 #xE5 #xCB) t x86)
+ x86)
+
+;; The same in 32-bit mode with EVEX.V' = 1.
+(acl2::assert!-stobj
+ (evex-decoding-check-32
+  (evex-decoding-code #x62 #xF1 #x6D #x08 #xE5 #xCB) nil x86)
+ x86)
+
+;; The same in 64-bit mode with EVEX.V' = 0, which encodes xmm18 there:
+;; VPMULHW xmm1, xmm18, xmm3.
+(acl2::assert!-stobj
+ (evex-decoding-check
+  (evex-decoding-code #x62 #xF1 #x6D #x00 #xE5 #xCB) nil x86)
  x86)

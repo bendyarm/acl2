@@ -290,7 +290,12 @@
         (!!ms-fresh :increment-error flg3))
        (evex-prefixes
         (!evex-prefixes->byte3 evex-byte3 evex-prefixes))
-       ;; EVEX Byte 3 #UD Check
+       ;; EVEX Byte 3 #UD Checks
+       ;; Reference: Intel Vol. 2, Table 2-41 (Sep 2026): EVEX.V' must be 1
+       ;; outside 64-bit mode.
+       ((when (and (not (equal proc-mode #.*64-bit-mode*))
+                   (equal (evex-byte3->v-prime evex-byte3) 0)))
+        (!!fault-fresh :ud :evex-prefixes evex-prefixes :v-prime-32-bit-mode))
        ;; Reference: Intel Vol. 2, Table 2-42 (Sep 2026): EVEX.z must be 0 for
        ;; instructions with EVEX.aaa = 000b.
        ((when (and (equal (evex-byte3->z evex-byte3) 1)
