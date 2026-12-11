@@ -17542,37 +17542,49 @@
     (INST "VPGATHERDD"
           (OP :OP #xF3890
               :EVEX '(:0F38 :128 :66 :W0)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VPGATHERDD"
           (OP :OP #xF3890
               :EVEX '(:0F38 :256 :66 :W0)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VPGATHERDD"
           (OP :OP #xF3890
               :EVEX '(:0F38 :512 :66 :W0)
-              :FEAT '(:AVX512F))
+              :FEAT '(:AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512F)))))
     (INST "VPGATHERDQ"
           (OP :OP #xF3890
               :EVEX '(:0F38 :128 :66 :W1)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VPGATHERDQ"
           (OP :OP #xF3890
               :EVEX '(:0F38 :256 :66 :W1)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VPGATHERDQ"
           (OP :OP #xF3890
               :EVEX '(:0F38 :512 :66 :W1)
-              :FEAT '(:AVX512F))
+              :FEAT '(:AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512F)))))
     (INST "VPGATHERQD"
@@ -17610,37 +17622,49 @@
     (INST "VPGATHERQD"
           (OP :OP #xF3891
               :EVEX '(:0F38 :128 :66 :W0)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VPGATHERQD"
           (OP :OP #xF3891
               :EVEX '(:0F38 :256 :66 :W0)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VPGATHERQD"
           (OP :OP #xF3891
               :EVEX '(:0F38 :512 :66 :W0)
-              :FEAT '(:AVX512F))
+              :FEAT '(:AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512F)))))
     (INST "VPGATHERQQ"
           (OP :OP #xF3891
               :EVEX '(:0F38 :128 :66 :W1)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VPGATHERQQ"
           (OP :OP #xF3891
               :EVEX '(:0F38 :256 :66 :W1)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VPGATHERQQ"
           (OP :OP #xF3891
               :EVEX '(:0F38 :512 :66 :W1)
-              :FEAT '(:AVX512F))
+              :FEAT '(:AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512F)))))
     (INST "VGATHERDPD"
@@ -17678,37 +17702,49 @@
     (INST "VGATHERDPD"
           (OP :OP #xF3892
               :EVEX '(:0F38 :128 :66 :W1)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VGATHERDPD"
           (OP :OP #xF3892
               :EVEX '(:0F38 :256 :66 :W1)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VGATHERDPD"
           (OP :OP #xF3892
               :EVEX '(:0F38 :512 :66 :W1)
-              :FEAT '(:AVX512F))
+              :FEAT '(:AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512F)))))
     (INST "VGATHERDPS"
           (OP :OP #xF3892
               :EVEX '(:0F38 :128 :66 :W0)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VGATHERDPS"
           (OP :OP #xF3892
               :EVEX '(:0F38 :256 :66 :W0)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VGATHERDPS"
           (OP :OP #xF3892
               :EVEX '(:0F38 :512 :66 :W0)
-              :FEAT '(:AVX512F))
+              :FEAT '(:AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512F)))))
     (INST "VGATHERQPD"
@@ -17746,37 +17782,49 @@
     (INST "VGATHERQPD"
           (OP :OP #xF3893
               :EVEX '(:0F38 :128 :66 :W1)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VGATHERQPD"
           (OP :OP #xF3893
               :EVEX '(:0F38 :256 :66 :W1)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VGATHERQPD"
           (OP :OP #xF3893
               :EVEX '(:0F38 :512 :66 :W1)
-              :FEAT '(:AVX512F))
+              :FEAT '(:AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512F)))))
     (INST "VGATHERQPS"
           (OP :OP #xF3893
               :EVEX '(:0F38 :128 :66 :W0)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VGATHERQPS"
           (OP :OP #xF3893
               :EVEX '(:0F38 :256 :66 :W0)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VGATHERQPS"
           (OP :OP #xF3893
               :EVEX '(:0F38 :512 :66 :W0)
-              :FEAT '(:AVX512F))
+              :FEAT '(:AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512F)))))
     (INST "VFMADDSUB132PD"
@@ -18314,145 +18362,193 @@
     (INST "VPSCATTERDD"
           (OP :OP #xF38A0
               :EVEX '(:0F38 :128 :66 :W0)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VPSCATTERDD"
           (OP :OP #xF38A0
               :EVEX '(:0F38 :256 :66 :W0)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VPSCATTERDD"
           (OP :OP #xF38A0
               :EVEX '(:0F38 :512 :66 :W0)
-              :FEAT '(:AVX512F))
+              :FEAT '(:AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512F)))))
     (INST "VPSCATTERDQ"
           (OP :OP #xF38A0
               :EVEX '(:0F38 :128 :66 :W1)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VPSCATTERDQ"
           (OP :OP #xF38A0
               :EVEX '(:0F38 :256 :66 :W1)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VPSCATTERDQ"
           (OP :OP #xF38A0
               :EVEX '(:0F38 :512 :66 :W1)
-              :FEAT '(:AVX512F))
+              :FEAT '(:AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512F)))))
     (INST "VPSCATTERQD"
           (OP :OP #xF38A1
               :EVEX '(:0F38 :128 :66 :W0)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VPSCATTERQD"
           (OP :OP #xF38A1
               :EVEX '(:0F38 :256 :66 :W0)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VPSCATTERQD"
           (OP :OP #xF38A1
               :EVEX '(:0F38 :512 :66 :W0)
-              :FEAT '(:AVX512F))
+              :FEAT '(:AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512F)))))
     (INST "VPSCATTERQQ"
           (OP :OP #xF38A1
               :EVEX '(:0F38 :128 :66 :W1)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VPSCATTERQQ"
           (OP :OP #xF38A1
               :EVEX '(:0F38 :256 :66 :W1)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VPSCATTERQQ"
           (OP :OP #xF38A1
               :EVEX '(:0F38 :512 :66 :W1)
-              :FEAT '(:AVX512F))
+              :FEAT '(:AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512F)))))
     (INST "VSCATTERDPD"
           (OP :OP #xF38A2
               :EVEX '(:0F38 :128 :66 :W1)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VSCATTERDPD"
           (OP :OP #xF38A2
               :EVEX '(:0F38 :256 :66 :W1)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VSCATTERDPD"
           (OP :OP #xF38A2
               :EVEX '(:0F38 :512 :66 :W1)
-              :FEAT '(:AVX512F))
+              :FEAT '(:AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512F)))))
     (INST "VSCATTERDPS"
           (OP :OP #xF38A2
               :EVEX '(:0F38 :128 :66 :W0)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VSCATTERDPS"
           (OP :OP #xF38A2
               :EVEX '(:0F38 :256 :66 :W0)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VSCATTERDPS"
           (OP :OP #xF38A2
               :EVEX '(:0F38 :512 :66 :W0)
-              :FEAT '(:AVX512F))
+              :FEAT '(:AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512F)))))
     (INST "VSCATTERQPD"
           (OP :OP #xF38A3
               :EVEX '(:0F38 :128 :66 :W1)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VSCATTERQPD"
           (OP :OP #xF38A3
               :EVEX '(:0F38 :256 :66 :W1)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VSCATTERQPD"
           (OP :OP #xF38A3
               :EVEX '(:0F38 :512 :66 :W1)
-              :FEAT '(:AVX512F))
+              :FEAT '(:AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512F)))))
     (INST "VSCATTERQPS"
           (OP :OP #xF38A3
               :EVEX '(:0F38 :128 :66 :W0)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VSCATTERQPS"
           (OP :OP #xF38A3
               :EVEX '(:0F38 :256 :66 :W0)
-              :FEAT '(:AVX512VL :AVX512F))
+              :FEAT '(:AVX512VL :AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512VL :AVX512F)))))
     (INST "VSCATTERQPS"
           (OP :OP #xF38A3
               :EVEX '(:0F38 :512 :66 :W0)
-              :FEAT '(:AVX512F))
+              :FEAT '(:AVX512F)
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12 (:AVX512F)))))
     (INST "VFMADDSUB213PD"
@@ -19583,112 +19679,144 @@
           (OP :OP #xF38C6
               :EVEX '(:0F38 :512 :66 :W0)
               :FEAT '(:AVX512PF)
-              :REG #x1)
+              :REG #x1
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12NP (:AVX512PF)))))
     (INST "VGATHERPF0DPD"
           (OP :OP #xF38C6
               :EVEX '(:0F38 :512 :66 :W1)
               :FEAT '(:AVX512PF)
-              :REG #x1)
+              :REG #x1
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12NP (:AVX512PF)))))
     (INST "VGATHERPF1DPS"
           (OP :OP #xF38C6
               :EVEX '(:0F38 :512 :66 :W0)
               :FEAT '(:AVX512PF)
-              :REG #x2)
+              :REG #x2
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12NP (:AVX512PF)))))
     (INST "VGATHERPF1DPD"
           (OP :OP #xF38C6
               :EVEX '(:0F38 :512 :66 :W1)
               :FEAT '(:AVX512PF)
-              :REG #x2)
+              :REG #x2
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12NP (:AVX512PF)))))
     (INST "VSCATTERPF0DPS"
           (OP :OP #xF38C6
               :EVEX '(:0F38 :512 :66 :W0)
               :FEAT '(:AVX512PF)
-              :REG #x5)
+              :REG #x5
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12NP (:AVX512PF)))))
     (INST "VSCATTERPF0DPD"
           (OP :OP #xF38C6
               :EVEX '(:0F38 :512 :66 :W1)
               :FEAT '(:AVX512PF)
-              :REG #x5)
+              :REG #x5
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12NP (:AVX512PF)))))
     (INST "VSCATTERPF1DPS"
           (OP :OP #xF38C6
               :EVEX '(:0F38 :512 :66 :W0)
               :FEAT '(:AVX512PF)
-              :REG #x6)
+              :REG #x6
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12NP (:AVX512PF)))))
     (INST "VSCATTERPF1DPD"
           (OP :OP #xF38C6
               :EVEX '(:0F38 :512 :66 :W1)
               :FEAT '(:AVX512PF)
-              :REG #x6)
+              :REG #x6
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12NP (:AVX512PF)))))
     (INST "VGATHERPF0QPS"
           (OP :OP #xF38C7
               :EVEX '(:0F38 :512 :66 :W0)
               :FEAT '(:AVX512PF)
-              :REG #x1)
+              :REG #x1
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12NP (:AVX512PF)))))
     (INST "VGATHERPF0QPD"
           (OP :OP #xF38C7
               :EVEX '(:0F38 :512 :66 :W1)
               :FEAT '(:AVX512PF)
-              :REG #x1)
+              :REG #x1
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12NP (:AVX512PF)))))
     (INST "VGATHERPF1QPS"
           (OP :OP #xF38C7
               :EVEX '(:0F38 :512 :66 :W0)
               :FEAT '(:AVX512PF)
-              :REG #x2)
+              :REG #x2
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12NP (:AVX512PF)))))
     (INST "VGATHERPF1QPD"
           (OP :OP #xF38C7
               :EVEX '(:0F38 :512 :66 :W1)
               :FEAT '(:AVX512PF)
-              :REG #x2)
+              :REG #x2
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12NP (:AVX512PF)))))
     (INST "VSCATTERPF0QPS"
           (OP :OP #xF38C7
               :EVEX '(:0F38 :512 :66 :W0)
               :FEAT '(:AVX512PF)
-              :REG #x5)
+              :REG #x5
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12NP (:AVX512PF)))))
     (INST "VSCATTERPF0QPD"
           (OP :OP #xF38C7
               :EVEX '(:0F38 :512 :66 :W1)
               :FEAT '(:AVX512PF)
-              :REG #x5)
+              :REG #x5
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12NP (:AVX512PF)))))
     (INST "VSCATTERPF1QPS"
           (OP :OP #xF38C7
               :EVEX '(:0F38 :512 :66 :W0)
               :FEAT '(:AVX512PF)
-              :REG #x6)
+              :REG #x6
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12NP (:AVX512PF)))))
     (INST "VSCATTERPF1QPD"
           (OP :OP #xF38C7
               :EVEX '(:0F38 :512 :66 :W1)
               :FEAT '(:AVX512PF)
-              :REG #x6)
+              :REG #x6
+              :MOD :MEM
+              :R/M #x4)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E12NP (:AVX512PF)))))
     (INST "SHA1NEXTE"

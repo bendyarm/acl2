@@ -86,7 +86,12 @@
          1111b it reaches its entry.  The register form with register 0 as
          its @('EVEX.vvvv') operand reaches an entry too; but neither entry
          has a semantic function yet, so that check cannot tell which of
-         the two entries it reached.</p>")
+         the two entries it reached.</p>
+
+         <p>A gather or a scatter addresses memory through a VSIB byte, so
+         one with ModR/M.mod = 11b, or with ModR/M.r/m other than 100b,
+         raises #UD (Tables 2-63 and 2-64), and one with a SIB byte reaches
+         its entry.</p>")
 
 (local (xdoc::set-default-parents evex-decoding))
 
@@ -340,4 +345,25 @@
 (acl2::assert!-stobj
  (evex-decoding-check
   (evex-decoding-code #x62 #xF1 #x7E #x08 #x10 #xCA) nil x86)
+ x86)
+
+;; VPGATHERDD with ModR/M.mod = 11b: #UD, because a gather needs a memory
+;; operand with a SIB byte (Intel Manual Volume 2 Tables 2-63 and 2-64 (Sep
+;; 2026)).
+(acl2::assert!-stobj
+ (evex-decoding-check
+  (evex-decoding-code #x62 #xF2 #x7D #x49 #x90 #xC8) t x86)
+ x86)
+
+;; VPGATHERDD zmm1{k1}, [rax]: ModR/M.r/m is not 100b, so there is no SIB
+;; byte: #UD (Tables 2-63 and 2-64).
+(acl2::assert!-stobj
+ (evex-decoding-check
+  (evex-decoding-code #x62 #xF2 #x7D #x49 #x90 #x08) t x86)
+ x86)
+
+;; VPGATHERDD zmm1{k1}, [rsp + zmm0*4].
+(acl2::assert!-stobj
+ (evex-decoding-check
+  (evex-decoding-code #x62 #xF2 #x7D #x49 #x90 #x0C #x84) nil x86)
  x86)
