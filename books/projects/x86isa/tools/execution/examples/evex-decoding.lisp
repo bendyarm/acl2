@@ -76,7 +76,17 @@
          <p>Outside 64-bit mode, <tt>EVEX.V'</tt> = 0 raises #UD even where
          @('EVEX.vvvv') encodes a register (Table 2-41), and
          <tt>EVEX.V'</tt> = 1 reaches the entry; in 64-bit mode,
-         <tt>EVEX.V'</tt> = 0 there selects one of registers 16 to 31.</p>")
+         <tt>EVEX.V'</tt> = 0 there selects one of registers 16 to 31.</p>
+
+         <p>@('VMOVSS') and @('VMOVSD') have, under each opcode, a register
+         form, which uses @('EVEX.vvvv'), and a memory form, which does not
+         (Intel Manual Volume 2, the operand encodings of @('MOVSS') and
+         @('MOVSD') (Sep 2026)); ModR/M.mod tells them apart.  The memory
+         form with @('EVEX.vvvv') = 1110b raises #UD (Table 2-41), and with
+         1111b it reaches its entry.  The register form with register 0 as
+         its @('EVEX.vvvv') operand reaches an entry too; but neither entry
+         has a semantic function yet, so that check cannot tell which of
+         the two entries it reached.</p>")
 
 (local (xdoc::set-default-parents evex-decoding))
 
@@ -307,4 +317,27 @@
 (acl2::assert!-stobj
  (evex-decoding-check
   (evex-decoding-code #x62 #xF1 #x6D #x00 #xE5 #xCB) nil x86)
+ x86)
+
+;; VMOVSS xmm1, [rsp] with EVEX.vvvv = 1110b: #UD, because the memory form
+;; does not use EVEX.vvvv, which must then be 1111b (Intel Manual Volume 2
+;; Table 2-41 (Sep 2026)).
+(acl2::assert!-stobj
+ (evex-decoding-check
+  (evex-decoding-code #x62 #xF1 #x76 #x08 #x10 #x0C #x24) t x86)
+ x86)
+
+;; The same with EVEX.vvvv = 1111b.
+(acl2::assert!-stobj
+ (evex-decoding-check
+  (evex-decoding-code #x62 #xF1 #x7E #x08 #x10 #x0C #x24) nil x86)
+ x86)
+
+;; VMOVSS xmm1, xmm0, xmm2: the register form, with register 0 as its
+;; EVEX.vvvv operand.  This reaches an entry; since neither the entry of the
+;; register form nor that of the memory form has a semantic function yet,
+;; this check cannot tell which.
+(acl2::assert!-stobj
+ (evex-decoding-check
+  (evex-decoding-code #x62 #xF1 #x7E #x08 #x10 #xCA) nil x86)
  x86)

@@ -3499,7 +3499,8 @@
     (INST "VMOVSD"
           (OP :OP #xF10
               :EVEX '(:0F :LIG :F2 :W1)
-              :FEAT '(:AVX512F))
+              :FEAT '(:AVX512F)
+              :MOD :MEM)
           (ARG :OP1 '(:ModR/M.reg :XMM)
                :OP2 '(:VEX.vvvv   :XMM)
                :OP3 '(:ModR/M.r/m :XMM))
@@ -3508,20 +3509,23 @@
     (INST "VMOVSD"
           (OP :OP #xF10
               :EVEX '(:0F :NDS :LIG :F2 :W1)
-              :FEAT '(:AVX512F))
+              :FEAT '(:AVX512F)
+              :MOD #x3)
           NIL
           NIL
           '((:EX (CHK-EXC :TYPE-E10 (:AVX512F)))))
     (INST "VMOVSS"
           (OP :OP #xF10
               :EVEX '(:0F :LIG :F3 :W0)
-              :FEAT '(:AVX512F))
+              :FEAT '(:AVX512F)
+              :MOD :MEM)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E10 (:AVX512F)))))
     (INST "VMOVSS"
           (OP :OP #xF10
               :EVEX '(:0F :NDS :LIG :F3 :W0)
-              :FEAT '(:AVX512F))
+              :FEAT '(:AVX512F)
+              :MOD #x3)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E10 (:AVX512F)))))
     (INST "VMOVUPD"
@@ -3649,25 +3653,29 @@
     (INST "VMOVSD"
           (OP :OP #xF11
               :EVEX '(:0F :LIG :F2 :W1)
-              :FEAT '(:AVX512F))
+              :FEAT '(:AVX512F)
+              :MOD :MEM)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E10 (:AVX512F)))))
     (INST "VMOVSD"
           (OP :OP #xF11
               :EVEX '(:0F :NDS :LIG :F2 :W1)
-              :FEAT '(:AVX512F))
+              :FEAT '(:AVX512F)
+              :MOD #x3)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E10 (:AVX512F)))))
     (INST "VMOVSS"
           (OP :OP #xF11
               :EVEX '(:0F :LIG :F3 :W0)
-              :FEAT '(:AVX512F))
+              :FEAT '(:AVX512F)
+              :MOD :MEM)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E10 (:AVX512F)))))
     (INST "VMOVSS"
           (OP :OP #xF11
               :EVEX '(:0F :NDS :LIG :F3 :W0)
-              :FEAT '(:AVX512F))
+              :FEAT '(:AVX512F)
+              :MOD #x3)
           NIL NIL
           '((:EX (CHK-EXC :TYPE-E10 (:AVX512F)))))
     (INST "VMOVUPD"
