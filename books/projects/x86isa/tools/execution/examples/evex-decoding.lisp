@@ -50,7 +50,11 @@
          selected an entry of the table or raised #UD.
          No EVEX-encoded instruction has a semantic function yet, so an
          instruction whose entry is selected stops the model with an
-         @('ms') message (``Opcode Unimplemented'') and no fault.</p>
+         @('ms') message (``Opcode Unimplemented'') and no fault.  A check
+         that expects an entry asks for no fault and for @('ms') to be
+         either that message alone, so that a step that stops for another
+         reason fails the check, or empty, so that the check still holds
+         once the instruction has a semantic function.</p>
 
          <p>The checks are about byte 3 of the EVEX prefix, which holds the
          vector length and <tt>EVEX.V'</tt> (see Intel Manual Volume 2 Figure
@@ -98,9 +102,22 @@
        (member-eq :ud (car fault))
        t))
 
+(define evex-decoding-unimplemented-p (ms)
+  :short "Check whether the @('ms') field records only that the opcode is
+          unimplemented."
+  :returns (yes/no booleanp)
+  (and (consp ms)
+       (null (cdr ms))
+       (true-listp (car ms))
+       (eq (car (car ms)) 'x86-step-unimplemented)
+       (equal (cadr (member-eq :message (car ms)))
+              "Opcode Unimplemented in x86isa!")))
+
 (define evex-decoding-step ((expect-ud booleanp) x86)
   :short "Run one step of the model, and check that the step raises #UD if
-          @('expect-ud') is @('t'), and no fault otherwise."
+          @('expect-ud') is @('t'), and otherwise that it raises no fault
+          and leaves @('ms') empty or recording only that the opcode is
+          unimplemented."
   :returns (mv (ok booleanp) x86)
   (b* (;; Enable SSE, so that the exception checks of the EVEX entries pass.
        (cr0 (loghead 32 (ctri #.*cr0* x86)))
@@ -110,18 +127,21 @@
                    (loghead 64 (change-cr4bits cr4 :osfxsr 1 :osxmmexcpt 1))
                    x86))
        (x86 (x86-fetch-decode-execute x86))
-       (fault (fault x86)))
+       (fault (fault x86))
+       (ms (ms x86)))
     (mv (if expect-ud
             (evex-decoding-ud-p fault)
-          (null fault))
+          (and (null fault)
+               (or (null ms)
+                   (evex-decoding-unimplemented-p ms))))
         x86)))
 
 (define evex-decoding-check ((mem n64p-byte-alistp)
                              (expect-ud booleanp)
                              x86)
   :short "Run one step of the model in 64-bit mode on the instruction in
-          @('mem'), and check that the step raises #UD if @('expect-ud') is
-          @('t'), and no fault otherwise."
+          @('mem'), and check its result as @(tsee evex-decoding-step)
+          does."
   :returns (mv (ok booleanp) x86)
   (b* (((mv flg x86)
         (init-x86-state-64
@@ -154,8 +174,8 @@
                                 (expect-ud booleanp)
                                 x86)
   :short "Run one step of the model in 32-bit mode on the instruction in
-          @('mem'), and check that the step raises #UD if @('expect-ud') is
-          @('t'), and no fault otherwise."
+          @('mem'), and check its result as @(tsee evex-decoding-step)
+          does."
   :returns (mv (ok booleanp) x86)
   (b* (((mv flg x86)
         (init-x86-state
